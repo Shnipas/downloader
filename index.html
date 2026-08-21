@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Video Pocket">
+  <title>Video Pocket</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="mark">↓</span><span>Video Pocket</span></div>
+      <button id="themeButton" class="icon-button" aria-label="Change theme">◐</button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">SAVE A DIRECT VIDEO LINK</p>
+      <h1>Your videos,<br><span>ready to keep.</span></h1>
+      <p class="intro">Paste a direct link to an MP4, MOV, or WebM file. Preview it, then save or share it from your iPhone.</p>
+    </section>
+
+    <section class="card composer">
+      <label for="videoUrl">Video URL</label>
+      <div class="input-row">
+        <input id="videoUrl" type="url" inputmode="url" placeholder="https://example.com/video.mp4" autocomplete="off">
+        <button id="pasteButton" class="small-button" type="button">Paste</button>
+      </div>
+      <button id="openButton" class="primary" type="button"><span>Preview video</span><span>→</span></button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="previewCard" class="card preview hidden">
+      <div class="section-title"><h2>Preview</h2><button id="closePreview" class="text-button">Close</button></div>
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div class="actions">
+        <button id="saveButton" class="primary" type="button">Save / Share</button>
+        <a id="downloadLink" class="secondary" download>Open file</a>
+      </div>
+      <p class="hint">On iPhone, choose “Save to Files” or “Save Video” from the Share sheet when available.</p>
+    </section>
+
+    <section class="history-block">
+      <div class="section-title"><h2>Recent links</h2><button id="clearButton" class="text-button">Clear</button></div>
+      <div id="history" class="history"><p class="empty">Your recent links will appear here.</p></div>
+    </section>
+
+    <section class="notice">
+      <span>ⓘ</span><p>Use only videos you own or have permission to save. Links from YouTube, TikTok, Instagram and similar pages are not direct video files and usually will not work here.</p>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
