@@ -1,27 +1,29 @@
-# Video Pocket PWA
+# Private Library PWA
 
-An iPhone-friendly app for previewing and saving direct video-file links you own or have permission to download.
+A local-first PWA for importing your own video files and playing them offline.
 
-## Put it on GitHub Pages
+## What it does
+- Imports video files selected through the iPhone Files picker.
+- Stores an offline copy in IndexedDB.
+- Plays imported videos offline.
+- Saves links separately.
+- Search, tags, notes, ratings, favourites.
+- Export/import JSON metadata.
+- Optional PIN privacy screen.
+- Offline app shell with service worker.
 
-1. Create a new public repository on GitHub.
-2. Upload **all files and folders from this package** to the top level of the repository. `index.html` must be at the top level.
-3. Open the repository's **Settings**, then **Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main**, folder **/(root)**, then click **Save**.
-6. Wait a few minutes. GitHub will show the public HTTPS address on the Pages screen.
+## Important iPhone limitation
+Browser/PWA storage is not a guaranteed long-term archive. iOS can remove site data if you clear Safari data or the device is very low on storage. Keep important original video files in Files/iCloud Drive.
 
-## Install on iPhone
+The JSON export does NOT contain video binaries. Use the "Save copy" action on individual videos if you want another file copy.
 
-Open the public address in Safari. Tap the Share button, choose **Add to Home Screen**, then **Add**.
+## GitHub Pages
+1. Create a new GitHub repository.
+2. Upload the CONTENTS of this folder to the repository root.
+3. In GitHub open Settings → Pages.
+4. Under Build and deployment choose "Deploy from a branch".
+5. Select `main` and `/ (root)`, then Save.
+6. Open the GitHub Pages URL after deployment.
+7. On iPhone Safari: Share → Add to Home Screen.
 
-## Update the app
-
-Upload replacement files to the same repository. When changing the app, also change `video-pocket-v1` in `service-worker.js` to `video-pocket-v2`, then `v3`, and so on. This helps installed copies refresh.
-
-## Important limitations
-
-- Direct links ending in `.mp4`, `.mov`, or `.webm` work best.
-- The video host must permit browser access and downloads. Some hosts block this.
-- A normal YouTube, TikTok, Instagram, Facebook, or similar page link is not a direct video-file link and usually will not work.
-- Only save content you own or have permission to download.
+Because all app paths are relative, it works from a normal GitHub Pages repository subfolder URL.
